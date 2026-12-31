@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="A New Year 2027 greeting page for a friend. Two shiny 3D star balloons float beneath the year, two friends sit on a rock looking at a galaxy, and a grid of one hundred colours each opens a small wish. Tap the sky for fireworks, or play a music box version of Auld Lang Syne. Frosted glass panels float over a moving blue and gold sky with paper lanterns. Also: greeting card, friendship card, glassmorphism.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#1a5ab0}
+body{margin:0;color:#fff;color-scheme:dark;font:17px/1.6 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px)}
+h2{font-size:clamp(30px,4.4vw,46px)}
+p{margin:0}
+#sky,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:-2}#fx{z-index:-1}
+
+.glass{position:relative;border-radius:32px;border:1px solid rgb(255 255 255/.3);
+  border-top-color:rgb(255 255 255/.65);border-left-color:rgb(255 255 255/.48);
+  background:linear-gradient(140deg,rgb(255 255 255/.2),rgb(255 255 255/.03) 42%,rgb(255 255 255/.1)),rgb(8 22 62/.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:0 30px 70px -24px rgb(30 5 50/.6),inset 0 1px 0 rgb(255 255 255/.35),inset 0 -22px 44px -30px rgb(255 255 255/.45)}
+
+section{position:relative;padding:clamp(44px,8vh,100px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:auto}
+
+/* opening */
+#top{min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow-x:clip;padding-block:24px 40px}
+.hero{width:min(820px,100%);text-align:center;position:relative}
+#year{display:block;width:min(600px,100%);margin:0 auto;overflow:visible;position:relative;z-index:1;pointer-events:none;filter:drop-shadow(0 18px 22px rgb(40 5 60/.4))}
+#year text{font:330px "Yeseva One",Georgia,serif;text-anchor:middle}
+#star3d{display:block;width:clamp(330px,50vh,420px);max-width:100%;aspect-ratio:1;margin:clamp(-64px,-7vw,-34px) auto -34px;pointer-events:none}
+#star3d[hidden]{display:none}.nostar #year{margin-bottom:-22px}
+.hero .glass{padding:clamp(24px,3.4vw,36px) clamp(18px,5vw,56px) clamp(26px,4vw,44px)}
+.hero p{max-width:46ch;margin:14px auto 0}
+#count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,14px);max-width:500px;margin:24px auto 0}
+#count div{padding:10px 4px;border-radius:18px;background:rgb(255 255 255/.13);border:1px solid rgb(255 255 255/.26)}
+#count b{display:block;font:400 clamp(27px,5vw,40px)/1.1 "Yeseva One",Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+#count span{font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.btn{font:600 16px/1 Figtree,"Segoe UI",sans-serif;min-height:50px;padding:0 24px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;border:1px solid rgb(255 255 255/.5);background:rgb(255 255 255/.14);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:rgb(255 255 255/.26)}
+.btn:active{transform:scale(.97)}
+.btn.main{background:#fff;color:#0c3a78;border-color:#fff}
+.btn.main:hover{background:#e4f2ff}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.lan{position:absolute;pointer-events:none;animation:bob 9s ease-in-out infinite alternate}
+.lan svg{display:block;width:100%;overflow:visible}
+@keyframes bob{to{transform:translate(12px,-30px) rotate(3deg)}}
+
+/* galaxy */
+#galaxy{height:clamp(700px,100vh,900px);padding:0;overflow:clip;margin-block:30px}
+#stars{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent);mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent)}
+#moon{position:absolute;right:9%;top:11%;width:clamp(180px,27vw,350px);overflow:visible;animation:bob 12s ease-in-out infinite alternate}
+#pals{position:absolute;left:50%;bottom:7%;width:clamp(350px,56vw,700px);transform:translateX(-50%);overflow:visible}
+.cap{position:absolute;left:max(5vw,16px);top:13%;width:min(410px,100% - 32px);padding:28px}
+.cap h2{font-size:clamp(26px,3vw,36px)}.cap p{margin-top:12px}
+@media(max-width:760px){.cap{top:9%;left:16px;padding:22px}#moon{top:39%;right:5%;width:150px}#pals{left:46%;bottom:9%}}
+
+/* letter */
+.letter{max-width:760px;margin:auto;padding:clamp(30px,6vw,68px) clamp(22px,6vw,72px)}
+.letter p{margin-top:20px;font-size:clamp(17px,2vw,19px);line-height:1.7}
+.letter .sign{font:400 clamp(24px,3.4vw,32px)/1.25 "Yeseva One",Georgia,serif;margin-top:32px}
+
+/* hundred colours */
+.hundred{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,52px);padding:clamp(20px,4vw,48px);align-items:stretch}
+.say{display:flex;flex-direction:column;gap:14px}
+#wish{flex:1;min-height:210px;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid rgb(255 255 255/.45);background-image:linear-gradient(180deg,rgb(255 255 255/.2),transparent 38%,rgb(35 5 50/.5));transition:background-color .5s}
+#wish q{quotes:none;font:400 clamp(22px,2.7vw,30px)/1.22 "Yeseva One",Georgia,serif;text-shadow:0 1px 10px rgb(40 5 50/.55);text-wrap:balance}
+#wish small{font-size:15px;margin-top:10px;text-shadow:0 1px 6px rgb(40 5 50/.7)}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,.6vw,7px);align-content:center}
+#grid button{aspect-ratio:1;border:1px solid rgb(255 255 255/.32);border-radius:28%;padding:0;cursor:pointer;position:relative;box-shadow:inset 0 6px 10px -6px rgb(255 255 255/.7);transition:transform .18s}
+#grid button:hover{transform:scale(1.18);z-index:2}
+#grid button.seen::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#fff}
+#grid button[aria-pressed=true]{transform:scale(1.22);z-index:3;border:2px solid #fff}
+
+/* close */
+#end{text-align:center;padding-bottom:clamp(60px,12vh,130px)}
+#end .glass{max-width:760px;margin:auto;padding:clamp(34px,6vw,64px) clamp(20px,5vw,56px)}
+#end p{max-width:44ch;margin:14px auto 0}
+
+@media(max-width:760px){.hundred{grid-template-columns:minmax(0,1fr)}#wish{min-height:190px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lan,#moon{animation:none}.btn,#grid button,#wish{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffdf9a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9f6b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0607f"/><stop offset=".55" stop-color="#ff9d66"/><stop offset="1" stop-color="#ffe9a6"/></linearGradient>
+    <symbol id="lantern" viewBox="0 0 100 130" overflow="visible">
+      <circle cx="50" cy="78" r="96" fill="url(#glow)"/>
+      <path d="M22 22Q50 4 78 22Q94 62 76 108Q50 118 24 108Q6 62 22 22Z" fill="url(#paper)"/>
+      <path d="M22 22Q50 4 78 22Q94 62 76 108Q66 112 58 113Q74 60 58 13Q40 10 22 22Z" fill="#a51f5e" opacity=".2"/>
+      <path d="M38 14Q26 62 40 113M62 14Q74 62 60 113" fill="none" stroke="#b3345f" stroke-opacity=".35" stroke-width="1.5"/>
+      <ellipse cx="50" cy="109" rx="26" ry="6" fill="#fff6d2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<section id="top">
+  <div id="lans" aria-hidden="true"></div>
+  <div class="hero">
+    <svg id="year" viewBox="0 0 1000 310" role="img" aria-label="2027">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".82"/><stop offset=".5" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#ffe3ee" stop-opacity=".6"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
+      </defs>
+      <text id="num" x="500" y="275" fill="url(#g1)" stroke="url(#g2)" stroke-width="3">2027</text>
+      <path id="mark" d="M0.0 -2.0L5.9 11.9L20.9 13.2L9.5 23.1L12.9 37.8L0.0 30.0L-12.9 37.8L-9.5 23.1L-20.9 13.2L-5.9 11.9Z" fill="#ffcf4d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <canvas id="star3d" role="img" aria-label="Two shiny star balloons in 3D"></canvas>
+    <div class="glass">
+      <h1>Happy New Year, <span class="nm">my friend</span></h1>
+      <p id="line">2027 is almost here, and it is better with friends like you in it.</p>
+      <div id="count" role="timer" aria-label="Time until 2027">
+        <div><b id="cd">0</b><span>days</span></div><div><b id="ch">00</b><span>hours</span></div>
+        <div><b id="cm">00</b><span>minutes</span></div><div><b id="cs">00</b><span>seconds</span></div>
+      </div>
+      <div class="acts">
+        <a class="btn main" id="open" href="#letter">Read your letter</a>
+        <button class="btn" id="music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.6A4 4 0 1 0 11 18V8h8V3z"/></svg><span>Play the music box</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galaxy">
+  <canvas id="stars" role="img" aria-label="A spiral galaxy full of stars"></canvas>
+  <svg id="moon" viewBox="0 0 300 300" role="img" aria-label="A glowing full moon">
+    <defs>
+      <radialGradient id="mg" cx=".36" cy=".34" r=".75"><stop offset="0" stop-color="#fffdf2"/><stop offset=".55" stop-color="#ffeccb"/><stop offset="1" stop-color="#e3a9a4"/></radialGradient>
+      <radialGradient id="mh"><stop offset=".42" stop-color="#ffe6c4" stop-opacity=".75"/><stop offset="1" stop-color="#ff9fc4" stop-opacity="0"/></radialGradient>
+      <clipPath id="mc"><circle cx="150" cy="150" r="104"/></clipPath>
+    </defs>
+    <circle cx="150" cy="150" r="235" fill="url(#mh)"/><circle cx="150" cy="150" r="104" fill="url(#mg)"/>
+    <g clip-path="url(#mc)">
+      <g fill="#d99a8e" opacity=".34"><circle cx="88" cy="112" r="15"/><circle cx="112" cy="78" r="8"/><circle cx="214" cy="96" r="12"/><circle cx="226" cy="178" r="17"/><circle cx="92" cy="198" r="19"/><circle cx="186" cy="226" r="12"/><circle cx="70" cy="156" r="7"/><circle cx="176" cy="64" r="7"/></g>
+      <g fill="none" stroke="#fffaf0" stroke-width="2.5" opacity=".7"><path d="M75 118a15 15 0 0 0 25 4M75 208a19 19 0 0 0 32 2M212 186a17 17 0 0 0 28 2M205 103a12 12 0 0 0 18 1"/></g>
+      <path d="M46 46H254V254H46ZM128 34A112 112 0 1 0 129 34Z" fill="#7a3a7c" fill-rule="evenodd" opacity=".2"/>
+    </g>
+  </svg>
+  <svg id="pals" viewBox="0 0 600 380" role="img" aria-label="Two friends sitting on a rock in space, looking up at the stars">
+    <defs><linearGradient id="rk" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#8a6cc0"/><stop offset=".3" stop-color="#46307f"/><stop offset="1" stop-color="#1a1147"/></linearGradient></defs>
+    <path d="M52 296Q90 262 150 262Q200 246 262 250Q340 244 420 254Q500 256 548 290Q560 318 500 334Q440 372 340 374Q220 386 140 348Q60 336 52 296Z" fill="url(#rk)"/>
+    <path d="M52 296Q90 262 150 262Q200 246 262 250Q340 244 420 254Q500 256 548 290" fill="none" stroke="#ffd9d2" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+    <g fill="#150d3c" opacity=".5"><ellipse cx="150" cy="300" rx="28" ry="10"/><ellipse cx="455" cy="296" rx="34" ry="11"/><ellipse cx="310" cy="336" rx="42" ry="12"/><ellipse cx="236" cy="288" rx="13" ry="5"/></g>
+    <g transform="translate(-92 2)"><ellipse cx="280" cy="256" rx="96" ry="7" fill="#120a35" opacity=".55"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M244 176Q214 196 206 246" stroke="#3d5fc4" stroke-width="19"/><path d="M205 249L196 253" stroke="#d79a78" stroke-width="12"/>
+      <path d="M272 238L372 243" stroke="#1b1a4d" stroke-width="24"/><path d="M376 246L382 228" stroke="#fff" stroke-width="13"/>
+    </g>
+    <path d="M232 170Q240 154 260 156Q282 160 284 186L290 246Q270 258 246 250Q236 214 232 170Z" fill="#4c74e0"/>
+    <path d="M232 170Q236 214 246 250L262 253Q250 206 250 158Q238 158 232 170Z" fill="#253a96" opacity=".7"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M274 238L326 194L338 242" stroke="#29286b" stroke-width="25"/><path d="M329 184L342 190L350 236" stroke="#ffd2d6" stroke-width="2.5" opacity=".8"/>
+      <path d="M338 247L360 248" stroke="#fff" stroke-width="14"/>
+      <path d="M262 176Q276 212 318 186" stroke="#5f88f0" stroke-width="18"/><path d="M322 183L333 181" stroke="#e8ad88" stroke-width="12"/>
+      <path d="M279 164Q287 176 288 188" stroke="#ffe1dc" stroke-width="3" opacity=".9"/>
+    </g>
+    <path d="M250 160L252 142L272 144L270 164Q260 170 250 160Z" fill="#c98663"/>
+    <g transform="rotate(-20 262 124)">
+      <path d="M240 122Q240 98 264 98Q286 100 286 118L293 129Q292 132 287 132L286 142Q284 149 274 149L258 148Q240 142 240 122Z" fill="#e8ad88"/>
+      <path d="M284 112L293 129Q292 132 287 132L286 142Q284 149 274 149" fill="none" stroke="#fff0dc" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M275 121Q279 125 283 121" fill="none" stroke="#2a1540" stroke-width="2.4" stroke-linecap="round"/><path d="M279 140Q282 141 285 138" fill="none" stroke="#a34e4e" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="273" cy="134" r="5" fill="#ff7f8c" opacity=".45"/>
+      <path d="M288 111Q292 92 272 90Q262 80 248 88Q230 88 230 106Q222 124 236 142Q244 146 250 140Q246 128 254 122Q258 128 260 118Q276 118 288 111Z" fill="#24123f"/>
+      <path d="M248 88Q262 80 272 90Q290 91 288 109" fill="none" stroke="#d8a5dc" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="255" cy="130" rx="4.5" ry="6.500" fill="#d99873"/>
+    </g></g>
+    <g transform="translate(96 1)"><ellipse cx="280" cy="256" rx="96" ry="7" fill="#120a35" opacity=".55"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M244 176Q214 196 206 246" stroke="#d98a2a" stroke-width="19"/><path d="M205 249L196 253" stroke="#b87a54" stroke-width="12"/>
+      <path d="M272 238L372 243" stroke="#183c3a" stroke-width="24"/><path d="M376 246L382 228" stroke="#fff" stroke-width="13"/>
+    </g>
+    <path d="M232 170Q240 154 260 156Q282 160 284 186L290 246Q270 258 246 250Q236 214 232 170Z" fill="#f0a53c"/>
+    <path d="M232 170Q236 214 246 250L262 253Q250 206 250 158Q238 158 232 170Z" fill="#a85a1c" opacity=".7"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M274 238L326 194L338 242" stroke="#24544f" stroke-width="25"/><path d="M329 184L342 190L350 236" stroke="#ffd2d6" stroke-width="2.5" opacity=".8"/>
+      <path d="M338 247L360 248" stroke="#fff" stroke-width="14"/>
+      <path d="M262 176Q276 212 318 186" stroke="#ffbf5c" stroke-width="18"/><path d="M322 183L333 181" stroke="#c98a62" stroke-width="12"/>
+      <path d="M279 164Q287 176 288 188" stroke="#ffe1dc" stroke-width="3" opacity=".9"/>
+    </g>
+    <path d="M250 160L252 142L272 144L270 164Q260 170 250 160Z" fill="#a86c48"/>
+    <g transform="rotate(-20 262 124)">
+      <path d="M240 122Q240 98 264 98Q286 100 286 118L293 129Q292 132 287 132L286 142Q284 149 274 149L258 148Q240 142 240 122Z" fill="#c98a62"/>
+      <path d="M284 112L293 129Q292 132 287 132L286 142Q284 149 274 149" fill="none" stroke="#fff0dc" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M275 121Q279 125 283 121" fill="none" stroke="#2a1540" stroke-width="2.4" stroke-linecap="round"/><path d="M279 140Q282 141 285 138" fill="none" stroke="#a34e4e" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="273" cy="134" r="5" fill="#ff7f8c" opacity=".45"/>
+      <path d="M288 111Q292 92 272 90Q262 80 248 88Q230 88 230 106Q222 124 236 142Q244 146 250 140Q246 128 254 122Q258 128 260 118Q276 118 288 111Z" fill="#4a2415"/>
+      <path d="M248 88Q262 80 272 90Q290 91 288 109" fill="none" stroke="#d8a5dc" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="255" cy="130" rx="4.5" ry="6.500" fill="#b0744e"/>
+    </g></g>
+  </svg>
+  <div class="glass cap"><h2>Same sky, same silly conversations</h2>
+    <p>Billions of stars up there, and the best part of the view is still having a friend to share it with.</p></div>
+</section>
+
+<section id="letter">
+  <article class="glass letter">
+    <h2>A few words, from one friend to another</h2>
+    <p>Thank you for this past year. For the long talks and the short messages, the terrible jokes, the honest advice, and for turning up when it counted.</p>
+    <p>Good friends make the good days louder and the hard days lighter. You do both, and I don’t say it often enough, so I am saying it now.</p>
+    <p>For 2027 I wish you good health, work you are proud of, people who are on your side, and plenty of stories worth telling. I hope the plans you keep putting off finally happen this year.</p>
+    <p>And whenever you need a hand, a laugh or someone to share food with, you know who to call.</p>
+    <p class="sign">Happy New Year!<br><span id="from">Your friend, always</span></p>
+  </article>
+</section>
+
+<section id="colours">
+  <div class="wrap glass hundred">
+    <div class="say">
+      <h2>A hundred colours, a hundred wishes</h2>
+      <p>This whole sky is painted with these 100 shades. Each one is hiding a small wish for you. Tap any colour.</p>
+      <div id="wish" aria-live="polite"><q></q><small></small></div>
+      <div class="row"><span id="seen"></span><button class="btn" id="pick">Pick one for me</button></div>
+    </div>
+    <div id="grid" role="group" aria-label="One hundred colours"></div>
+  </div>
+</section>
+
+<section id="end">
+  <div class="glass">
+    <h2>Here’s to a great 2027</h2>
+    <p>Twelve new months, new plans and new stories. Make a wish, then light up the sky.</p>
+    <div class="acts"><button class="btn main" id="boom">Light the fireworks</button></div>
+  </div>
+</section>
+
+<script>
+{
+/* ---------- Make it yours: type names between the quotes ---------- */
+const FRIEND_NAME = '';   // empty shows "my friend"
+const YOUR_NAME   = '';   // empty shows "Your friend, always"
+/* ------------------------------------------------------------------ */
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(FRIEND_NAME)document.querySelector('.nm').textContent=FRIEND_NAME;
+if(YOUR_NAME)$('from').textContent='Your friend, '+YOUR_NAME;
+
+/* 100 colours: ten rows of sky, each blended across ten steps */
+const rows=['061a3a0a2050141c5c','0a2c5e123a8626308c','0c4a801a5ab03f48b4','0a6c941f7cc45a5cc8','0b8a982a98c67a70cc',
+ '1fa0964fa6b8a07cc0','4fae8c8aa89cc884a4','86b47cc2a47ce48a80','b8b46ae0a463f08a62','dcb45af0ac56f69a4c'];
+const C=[];
+for(const r of rows){
+  const a=[0,1,2].map(i=>[0,2,4].map(j=>parseInt(r.substr(i*6+j,2),16)));
+  for(let x=0;x<10;x++){const t=x/4.5,i=Math.min(1,t|0),f=t-i;C.push(a[i].map((v,k)=>Math.round(v+(a[i+1][k]-v)*f)))}
+}
+const hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
+
+/* sky: the 10x10 colours smoothed into one surface that drifts */
+const sky=$('sky'),sx=sky.getContext('2d'),N=64;sky.width=sky.height=N;
+const img=sx.createImageData(N,N),cl=v=>v<0?0:v>9?9:v;
+const w=f=>[(1-f)**3/6,(3*f**3-6*f*f+4)/6,(-3*f**3+3*f*f+3*f+1)/6,f**3/6];
+function paint(t){
+  for(let y=0,p=0;y<N;y++)for(let x=0;x<N;x++,p+=4){
+    const a=x/(N-1),b=y/(N-1);
+    const u=a*9+1.5*Math.sin(b*4+t*.23)+.8*Math.sin(b*7-a*3+t*.31), v=b*9+1.3*Math.sin(a*4.4+t*.27)+.7*Math.cos(a*8+b*3-t*.19);
+    const ui=Math.floor(u),vi=Math.floor(v),wu=w(u-ui),wv=w(v-vi);let r=0,g=0,l=0;
+    for(let j=0;j<4;j++)for(let i=0;i<4;i++){const c=C[cl(vi+j-1)*10+cl(ui+i-1)],k=wu[i]*wv[j];r+=c[0]*k;g+=c[1]*k;l+=c[2]*k}
+    img.data[p]=r;img.data[p+1]=g;img.data[p+2]=l;img.data[p+3]=255;
+  }
+  sx.putImageData(img,0,0);
+}
+paint(0);
+
+/* lanterns: [left %, top %, width px, seconds] ; the first two fly together */
+$('lans').innerHTML=[[5,15,92,9],[14,27,70,9],[85,9,64,11],[91,55,96,10],[78,33,28,12],[3,67,46,12],[24,6,26,10],[66,4,22,13],[12,87,30,9]]
+ .map(([x,y,s,d],i)=>`<div class="lan" style="left:${x}%;top:${y}%;width:clamp(${s*.45|0}px,${s/12}vw,${s}px);animation-duration:${d}s;animation-delay:-${i<2?0:i*1.7}s"><svg viewBox="0 0 100 130"><use href="#lantern"/></svg></div>`).join('');
+
+/* star sits inside the zero */
+const seat=()=>{try{const b=$('num').getExtentOfChar(1);$('mark').setAttribute('transform',`translate(${b.x+b.width/2} 143) scale(1.15)`)}catch(e){}};
+seat();document.fonts?.ready.then(seat);
+
+/* fireworks */
+const fx=$('fx'),c=fx.getContext('2d');let W,H,D,P=[],R=[];
+function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.width=W*D;fx.height=H*D;c.setTransform(D,0,0,D,0,0)}
+size();addEventListener('resize',size);
+const hot=['#fff3c9','#ffd166','#ff8fb1','#ffffff','#8ff0ff','#ffb08a','#e3b5ff'],any=a=>a[Math.random()*a.length|0];
+function burst(x,y,star){
+  const a=any(hot),b=any(hot),n=star?75:80,s=Math.min(W,900)/900*.5+.5;
+  for(let i=0;i<n;i++){
+    const t=i/n*Math.PI*2;let vx,vy;
+    if(star){const m=i%15/15,e=Math.abs(m*2-1),k=(2.1+2.9*e*e)*s;vx=Math.sin(t)*k;vy=-Math.cos(t)*k}
+    else{const k=(i%2?5:3)*s*(.85+Math.random()*.3);vx=Math.cos(t)*k;vy=Math.sin(t)*k}
+    P.push({x,y,vx,vy,l:1,d:.009+Math.random()*.008,c:star?(i%3?'#ffd166':'#fff'):i%2?a:b});
+  }
+  if(P.length>900)P.splice(0,P.length-900);
+}
+const launch=(x,y,h)=>{if(calm)return;R.push({x,y:H,ty:y,h})};
+function show(n){for(let i=0;i<n;i++)setTimeout(()=>launch(W*(.1+Math.random()*.8),H*(.1+Math.random()*.35),i%3==0),i*260)}
+let last=0,skyAt=0,next=1200;
+function frame(t){
+  const k=Math.min(2.5,(t-last)/16.7||1);last=t;
+  if(t-skyAt>48){skyAt=t;paint(t/1000)}
+  c.globalCompositeOperation='destination-out';c.globalAlpha=1;c.fillStyle='rgba(0,0,0,.16)';c.fillRect(0,0,W,H);
+  c.globalCompositeOperation='lighter';
+  if(t>next){next=t+2600+Math.random()*2200;launch(W*(Math.random()<.5?.04+Math.random()*.24:.72+Math.random()*.24),H*(.1+Math.random()*.4),Math.random()<.35)}
+  R=R.filter(r=>{r.y+=(r.ty-r.y)*.055*k-1.2*k;c.fillStyle='#fff1c4';c.beginPath();c.arc(r.x,r.y,2.2,0,7);c.fill();if(r.y<=r.ty+4){burst(r.x,r.y,r.h);return false}return true});
+  P=P.filter(p=>{const f=.972**k;p.vx*=f;p.vy=p.vy*f+.032*k;p.x+=p.vx*k;p.y+=p.vy*k;p.l-=p.d*k;if(p.l<=0)return false;
+    c.globalAlpha=p.l;c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,.8+1.7*p.l,0,7);c.fill();return true});
+  if(!P.length&&!R.length&&t%900<20)c.clearRect(0,0,W,H);
+  requestAnimationFrame(frame);
+}
+if(!calm)requestAnimationFrame(frame);
+document.addEventListener('click',e=>{if(!e.target.closest('.glass'))launch(e.clientX,e.clientY,Math.random()<.4)});
+$('open').onclick=()=>show(5);
+$('boom').onclick=()=>show(14);
+
+/* countdown to midnight, on the viewer's own clock */
+const goal=new Date(2027,0,1).getTime(),two=n=>String(n).padStart(2,'0');let waiting=Date.now()<goal;
+function tick(){
+  const s=Math.ceil((goal-Date.now())/1000);
+  if(s<=0){
+    $('count').hidden=true;$('count').style.display='none';
+    $('line').textContent='2027 is here. May it be your best one yet, and may we laugh all the way through it.';
+    if(waiting){waiting=false;show(24)}
+    return;
+  }
+  $('cd').textContent=s/86400|0;$('ch').textContent=two((s/3600|0)%24);$('cm').textContent=two((s/60|0)%60);$('cs').textContent=two(s%60);
+  setTimeout(tick,1000-Date.now()%1000+5);
+}
+tick();
+
+/* one hundred wishes */
+const L=`A morning with nowhere to be
+Your favourite song at the perfect moment
+A window seat and a clear sky
+Sleep that truly rests you
+A compliment you actually believe
+Rain, when you are already home
+A laugh you cannot stop
+One brave yes
+One peaceful no
+Fresh sheets on a tired day
+A sunset that makes you stop walking
+Good news before breakfast
+A friend who calls just because
+Warm hands in winter
+The last slice, always yours
+A book you stay up too late for
+A trip that begins as a joke
+Skies full of stars
+Less worry, more wonder
+A photo of yourself you actually like
+Work that feels like you
+A long hug, right on time
+Green lights all the way home
+A new favourite place
+Courage on the days it matters
+Tea that stays hot
+Someone saying “I’m proud of you”
+A goal, quietly achieved
+Flowers for no reason
+A dance in the kitchen
+Kindness from a stranger
+The patience to grow slowly
+A day without your phone
+Sea air and salty hair
+An old dream, picked up again
+A door that opens easily
+Time with the people who raised you
+A joke only we understand
+Your name in someone’s good news
+Confidence that walks in before you
+A perfect playlist
+Forgiveness, especially for yourself
+Something delicious, shared
+A slow Sunday
+A new skill that surprises you
+Answers to an old question
+Peace with what has no answer
+Sunlight on your face
+A letter worth keeping
+Nerves that turn into excitement
+Halfway through, and still going strong
+A midnight snack with company
+A wish you forgot you made, granted
+Shoes that never hurt
+Room to change your mind
+A day that goes better than planned
+Tears only from laughing
+A lucky coin on the pavement
+Strength you did not know you had
+Someone to carry the heavy bags
+A view worth the climb
+The right words at the right time
+A birthday that feels like magic
+Rest without guilt
+Fireflies, or something like them
+A surprise that is actually good
+Health, in body and in heart
+Music through an open window
+A promise kept
+Your own applause
+A small adventure each month
+An umbrella when you need it
+Being understood without explaining
+A home that smells of good food
+Money for the thing you really want
+A win nobody saw coming
+Soft light and slow evenings
+A child’s giggle nearby
+Snow, or the feeling of it
+A clean slate every morning
+Days that feel long in the best way
+Hope that does not get tired
+A road trip with loud singing
+Someone beside you at the scary part
+A good cry, then a better day
+The best table in the room
+An idea that changes everything
+Calm in the middle of the storm
+Ice cream before dinner
+A high five you did not expect
+To feel good on ordinary days
+To be heard the first time
+To never doubt that you are enough
+To be missed when you are away
+To be welcomed when you return
+Every plan you keep putting off
+Every treat I still owe you
+Every sunrise, a fresh start
+A friend on your side, all year
+A year in full colour`.split('\n');
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.ny27friend||'[]'))}catch(e){}
+$('grid').innerHTML=C.map((k,i)=>`<button style="background-color:${hex(k)}" aria-label="Colour ${i+1}" aria-pressed="false"></button>`).join('');
+const B=[...$('grid').children];let cur=-1;
+function count(){$('seen').textContent=seen.size>=100?'All 100 opened. They are all yours.':seen.size+' of 100 opened'}
+function open(i,save){
+  if(cur>=0)B[cur].setAttribute('aria-pressed','false');
+  cur=i;B[i].setAttribute('aria-pressed','true');
+  $('wish').style.backgroundColor=hex(C[i]);
+  $('wish').querySelector('q').textContent=L[i];
+  $('wish').querySelector('small').textContent=`Wish ${i+1}, in ${hex(C[i])}`;
+  if(save){seen.add(i);B[i].classList.add('seen');try{localStorage.ny27friend=JSON.stringify([...seen])}catch(e){}if(seen.size==100)show(20)}
+  count();
+}
+seen.forEach(i=>B[i]?.classList.add('seen'));
+open(99,false);
+$('grid').onclick=e=>{const i=B.indexOf(e.target);if(i>=0)open(i,true)};
+$('grid').onkeydown=e=>{const i=B.indexOf(e.target),d={ArrowRight:1,ArrowLeft:-1,ArrowDown:10,ArrowUp:-10}[e.key];if(d&&B[i+d]){e.preventDefault();B[i+d].focus()}};
+$('pick').onclick=()=>{const left=B.map((_,i)=>i).filter(i=>!seen.has(i));open(any(left.length?left:[...seen]),true)};
+
+/* music box: Auld Lang Syne (traditional), [semitones from F4, beats] */
+const tune=[[-5,1],[0,1.5],[0,.5],[0,1],[4,1],[2,1.5],[0,.5],[2,1],[4,1],[0,1.5],[0,.5],[4,1],[7,1],[9,3],[9,1],[7,1.5],[4,.5],[4,1],[0,1],[2,1.5],[0,.5],[2,1],[4,1],[0,1.5],[-3,.5],[-3,1],[-5,1],[0,4]];
+let ac,on=false,timer,out;
+function note(f,t,v,len){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();
+  o.frequency.value=f;o2.frequency.value=f*4;g2.gain.value=.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0004,t+len);
+  o.connect(g);o2.connect(g2).connect(g);g.connect(out);o.start(t);o2.start(t);o.stop(t+len);o2.stop(t+len)}
+function play(){
+  let t=ac.currentTime+.1;const beat=.62;
+  tune.forEach(([n,b],i)=>{const f=698.46*2**(n/12);note(f,t,.2,2.4);if(b>=1&&i%2)note(f/2*(i%4==1?1:.75),t,.07,2.8);t+=b*beat});
+  timer=setTimeout(play,(t-ac.currentTime+.6)*1000);
+}
+$('music').onclick=async()=>{
+  on=!on;$('music').setAttribute('aria-pressed',on);$('music').querySelector('span').textContent=on?'Stop the music':'Play the music box';
+  clearTimeout(timer);
+  if(on){try{ac??=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);if(on)play()}catch(e){}}
+  else if(out){out.gain.linearRampToValueAtTime(0,ac.currentTime+.3);const o=out;setTimeout(()=>o.disconnect(),400)}
+};
+console.log('colours',new Set(C.map(hex)).size,'wishes',L.length);
+}
+</script>
+<script id="starShader" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 res; uniform float yaw, beat, time;
+float hash(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float star2(vec2 p,float r){
+  const vec2 k1=vec2(.809016994,-.587785252),k2=vec2(-.809016994,-.587785252);
+  p.x=abs(p.x);p-=2.*max(dot(k1,p),0.)*k1;p-=2.*max(dot(k2,p),0.)*k2;p.x=abs(p.x);p.y-=r;
+  vec2 ba=.52*vec2(.587785252,.809016994)-vec2(0.,1.);float h=clamp(dot(p,ba)/dot(ba,ba),0.,r);
+  return length(p-ba*h)*sign(p.y*ba.x-p.x*ba.y);}
+/* a foil star balloon: flat outline, puffed in the middle, crimped at the seam */
+float foil(vec3 p,float r,float a){
+  float c=cos(a),s=sin(a);p.xz=vec2(c*p.x-s*p.z,s*p.x+c*p.z);
+  float d=star2(p.xy,r)-.07,k=clamp(-d/(r*.5),0.,1.);
+  float th=r*.42*sqrt(k*(2.-k))+.012;
+  th+=.012*sin(atan(p.y,p.x)*46.)*smoothstep(.45,.0,k);
+  return d>0.?length(vec2(d,max(abs(p.z)-.012,0.))):(abs(p.z)-th)*.5;}
+vec3 A(){return vec3(-.46,.42+.05*sin(time*1.1),.1);}
+vec3 B(){return vec3(.62,-.12+.06*sin(time*.9+2.),-.2);}
+float ribbon(vec3 p,vec3 a,vec3 b){vec3 d=b-a;float h=clamp((p.y-a.y)/d.y,0.,1.);
+  vec3 q=a+d*h;q.x+=.07*sin(h*9.+time)*h*(1.-h)*4.;q.z+=.07*cos(h*9.+time)*h;return (length(p-q)-.013)*.7;}
+vec2 map(vec3 p){
+  vec3 a=A(),b=B();
+  vec2 m=vec2(foil(p-a,.8,yaw),1.);
+  float d=foil(p-b,.6,-yaw*.9+.25);if(d<m.x)m=vec2(d,2.);
+  d=min(ribbon(p,a+vec3(0.,-.42,0.),vec3(.08,-1.7,0.)),ribbon(p,b+vec3(0.,-.32,0.),vec3(.12,-1.7,0.)));if(d<m.x)m=vec2(d,3.);
+  return m;}
+vec3 nrm(vec3 p){vec2 e=vec2(.004,-.004);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
+/* a small studio: dark floor, warm horizon, two soft lights */
+vec3 studio(vec3 d){
+  vec3 c=mix(vec3(.10,.14,.38),vec3(.75,.88,1.),smoothstep(-.5,.9,d.y));
+  c+=vec3(1.,.62,.32)*exp(-pow((d.y+.12)*5.,2.))*.75;
+  c+=vec3(1.6)*smoothstep(.80,.93,dot(d,normalize(vec3(-.6,.7,.6))));
+  c+=vec3(.9,1.1,1.3)*smoothstep(.88,.96,dot(d,normalize(vec3(.8,.35,.5))));
+  return c;}
+void main(){
+  vec2 uv=(gl_FragCoord.xy*2.-res)/res.y;
+  vec3 ro=vec3(0.,.02,6.2),rd=normalize(vec3(uv*1.5,-6.2)),p;
+  float t=4.8,near=1.;vec2 h=vec2(1.);bool hit=false;
+  for(int i=0;i<90;i++){p=ro+rd*t;h=map(p);near=min(near,h.x);if(h.x<.002){hit=true;break;}t+=h.x*.85;if(t>7.6)break;}
+  if(!hit){float g=.24*exp(-max(near,0.)*8.);vec2 e=smoothstep(1.,.6,abs(uv));g*=e.x*e.y;gl_FragColor=vec4(vec3(1.,.86,.5)*g,g*.5);return;}
+  vec3 n=nrm(p);
+  n=normalize(n+.13*(vec3(noise(p*7.),noise(p*7.+9.),noise(p*7.+21.))-.5));
+  vec3 r=reflect(rd,n),base=h.y<1.5?vec3(1.,.70,.20):h.y<2.5?vec3(.16,.72,.78):vec3(1.,.95,.85);
+  float f=pow(1.-max(dot(n,-rd),0.),4.);
+  vec3 o=studio(r)*mix(base,vec3(1.),f*.7)*1.05+base*(.22+.3*max(dot(n,normalize(vec3(-.5,.8,.6))),0.));
+  if(h.y>2.5)o=base*.9;
+  o=o/(1.+o*.3);gl_FragColor=vec4(pow(o,vec3(.92)),1.);
+}
+</script>
+<script>
+{
+/* 3D foil star balloons: ray-marched in WebGL */
+const cv=document.getElementById('star3d'),gl=cv.getContext('webgl',{alpha:true,antialias:false}),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const none=()=>{cv.hidden=true;document.getElementById('top').classList.add('nostar')};
+if(!gl)none();else{
+  const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,document.getElementById('starShader').textContent.trim()));
+  gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.log('stars',gl.getProgramInfoLog(pr));none()}else{
+    gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.linkProgram(pr);gl.useProgram(pr);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    const U=n=>gl.getUniformLocation(pr,n),uR=U('res'),uY=U('yaw'),uB=U('beat'),uT=U('time');
+    let q=Math.min(devicePixelRatio||1,1.5),seen=true,last=0,slow=0;
+    const fit=()=>{cv.width=Math.max(2,cv.clientWidth*q|0);cv.height=Math.max(2,cv.clientHeight*q|0);gl.viewport(0,0,cv.width,cv.height)};
+    const bump=(x,c,w)=>Math.exp(-(((x-c)/w)**2));
+    const draw=t=>{const x=t/910%1;
+      gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uY,calm?-.15:Math.sin(t/3200)*.55);
+      gl.uniform1f(uB,calm?0:bump(x,.16,.07)+.55*bump(x,.42,.08));gl.uniform1f(uT,t/1000);gl.drawArrays(gl.TRIANGLES,0,3)};
+    const loop=t=>{requestAnimationFrame(loop);if(!seen||t-last<30)return;
+      const gap=t-last;last=t;slow=gap>55&&gap<400?slow+1:Math.max(0,slow-1);
+      if(slow>12&&q>.5){q*=.75;slow=0;fit()}   /* gentler on slower phones */
+      draw(t)};
+    fit();draw(0);
+    const starSize=new ResizeObserver(()=>{fit();draw(last)});starSize.observe(cv);
+    const starView=new IntersectionObserver(e=>seen=e[0].isIntersecting);starView.observe(cv);
+    cv.addEventListener('webglcontextlost',none);
+    if(!calm)requestAnimationFrame(loop);
+  }
+}
+}
+</script>
+<script>
+{
+/* galaxy: thousands of soft points along spiral arms, painted once per size */
+const g=document.getElementById('stars'),x=g.getContext('2d');let was=0;
+function galaxy(){
+  const W=g.clientWidth,H=g.clientHeight,d=Math.min(devicePixelRatio||1,1.5);if(!W||W===was)return;was=W;g.width=W*d;g.height=H*d;x.setTransform(d,0,0,d,0,0);
+  let s=27;const r=()=>(s=(s*16807)%2147483647)/2147483647,n=()=>(r()+r()+r()-1.5)/1.5;
+  const bg=x.createLinearGradient(0,0,W*.4,H);bg.addColorStop(0,'#150f4a');bg.addColorStop(.5,'#1d0f52');bg.addColorStop(1,'#3a1260');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='lighter';
+  const dot=(a,b,R,c,o)=>{const q=x.createRadialGradient(a,b,0,a,b,R);q.addColorStop(0,`rgba(${c},${o})`);q.addColorStop(1,`rgba(${c},0)`);x.fillStyle=q;x.fillRect(a-R,b-R,2*R,2*R)};
+  const phone=W<760,cx=W*(phone?.42:.44),cy=H*(phone?.57:.5),S=Math.max(W*.62,H*.5),tilt=-.42,ct=Math.cos(tilt),st=Math.sin(tilt);
+  const put=(a,k)=>{const u=Math.cos(a)*k*S,v=Math.sin(a)*k*S*.42;return[cx+u*ct-v*st,cy+u*st+v*ct]};
+  const tint=['255,214,170','255,150,170','214,96,200','120,96,240','70,150,240'];
+  for(let i=0;i<420;i++){const k=r()**.8,a=(i%2)*Math.PI+k*6.2+n()*.5,[u,v]=put(a,k+n()*.05);dot(u,v,S*(.05+.08*r()),tint[Math.min(4,k*5|0)],.1*Math.min(1,k*1.7+.12))}
+  dot(cx,cy,S*.3,'255,150,150',.34);dot(cx,cy,S*.1,'255,236,205',.6);
+  for(let i=0;i<3200;i++){const k=r()**.75,a=(i%2)*Math.PI+k*6.2+n()*.42,[u,v]=put(a,k+n()*.05);x.fillStyle=`rgba(${i%4?'255,238,225':tint[i%5]},${.25+r()*.65})`;const z=.4+r()*r()*1.3;x.fillRect(u,v,z,z)}
+  for(let i=0;i<W*H/1500;i++){x.fillStyle=`rgba(255,255,255,${.2+r()*.7})`;const z=.5+r()**4*2;x.beginPath();x.arc(r()*W,r()*H,z*.7,0,7);x.fill()}
+  for(let i=0;i<16;i++){const a=r()*W,b=r()*H,z=5+r()*9;dot(a,b,z*1.6,i%2?'255,200,220':'170,210,255',.5);x.fillStyle='rgba(255,255,255,.8)';x.fillRect(a-z,b-.5,z*2,1);x.fillRect(a-.5,b-z,1,z*2)}
+  x.globalCompositeOperation='source-over';
+}
+galaxy();const skySize=new ResizeObserver(galaxy);skySize.observe(g);
+}
+</script>
+</body>
+</html>
